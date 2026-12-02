@@ -14,6 +14,9 @@ const driver = new TestLambdaDriver({
 
 describe(
   'waf logging data protection policies',
+  {
+    retry: 3,
+  },
   () => {
     const startTime = Date.now() - 1 * 60 * 1000;
     const loggingDriver = new LoggingDriver(driver);
@@ -175,8 +178,5 @@ describe(
         });
       });
     });
-  },
-  {
-    retry: 3,
   },
 );

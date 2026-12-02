@@ -13,6 +13,9 @@ import { createUserAndReturnCognitoUserId } from './tasks/createUserAndReturnCog
 
 describe(
   'shared-signal-receiver',
+  {
+    timeout: 20 * 60 * 1_000,
+  },
   () => {
     const clientCredentialsDriver = new ClientCredentialsDriver(
       `/${testConfig.configStackName}/shared-signal/secrets-config`,
@@ -24,14 +27,11 @@ describe(
 
     describe('Given a shared signal event signed with a valid private key and access token', async () => {
       let userId;
-      beforeAll(
-        async () => {
-          // Set a valid private key
-          await sharedSignalsDriver.setPrivateKey();
-          userId = await createUserAndReturnCognitoUserId();
-        },
-        10 * 60 * 1_000,
-      );
+      beforeAll(async () => {
+        // Set a valid private key
+        await sharedSignalsDriver.setPrivateKey();
+        userId = await createUserAndReturnCognitoUserId();
+      }, 10 * 60 * 1_000);
 
       // Generate an access token
       const accessToken = await clientCredentialsDriver.getAccessToken();
@@ -289,8 +289,5 @@ describe(
         });
       },
     );
-  },
-  {
-    timeout: 20 * 60 * 1_000,
   },
 );
